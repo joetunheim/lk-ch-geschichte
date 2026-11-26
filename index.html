@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>NMG-Prüfung · Schweizer Geschichte</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23227c74'/%3E%3Cpath d='M9 23V12l7-4 7 4v11h-4v-6h-6v6z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <noscript>Bitte JavaScript einschalten.</noscript>
+
+  <!-- Werkzeugleiste (Schrift) – immer sichtbar -->
+  <div class="tools" id="tools" aria-label="Schrift einstellen">
+    <span class="tools-label">Schrift</span>
+    <button type="button" class="tool" id="font-minus" aria-label="Schrift kleiner">A−</button>
+    <span class="tool-size" id="font-size" aria-live="polite">2</span>
+    <button type="button" class="tool" id="font-plus" aria-label="Schrift grösser">A+</button>
+    <button type="button" class="tool tool-wide" id="font-lese" aria-pressed="false" title="Leseschrift: breiter und mit mehr Abstand">Leseschrift</button>
+  </div>
+
+  <!-- 1 Startcode -->
+  <section class="screen" id="s-code">
+    <div class="narrow">
+      <div class="hero">
+        <div class="hero-badge">NMG</div>
+        <h1>Schweizer Geschichte</h1>
+        <p class="lead">Spuren der Vergangenheit · Lernkontrolle</p>
+      </div>
+      <form class="card" id="f-code" autocomplete="off">
+        <label for="code" class="label">Startcode von der Wandtafel</label>
+        <input type="text" id="code" class="input input-code" spellcheck="false" autocapitalize="characters">
+        <p class="msg" id="code-msg" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block">Weiter</button>
+      </form>
+      <p class="foot"><button type="button" class="linkbtn" id="to-lp">Für Lehrpersonen</button></p>
+    </div>
+  </section>
+
+  <!-- 2 Name und Klasse -->
+  <section class="screen" id="s-name">
+    <div class="narrow">
+      <h1 class="h-center">Wer bist du?</h1>
+      <form class="card" id="f-name" autocomplete="off">
+        <label for="vorname" class="label">Vorname</label>
+        <input type="text" id="vorname" class="input" spellcheck="false">
+        <label for="nachname" class="label">Nachname</label>
+        <input type="text" id="nachname" class="input" spellcheck="false">
+        <span class="label">Klasse</span>
+        <div class="pills" id="klassen" role="radiogroup" aria-label="Klasse"></div>
+        <p class="msg" id="name-msg" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block">Prüfung beginnen</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3 Prüfung -->
+  <section class="screen" id="s-test">
+    <header class="bar">
+      <div class="bar-title"><strong>NMG-Prüfung</strong> <span class="muted" id="bar-who"></span></div>
+      <nav class="steps-nav" id="steps-nav" aria-label="Aufgaben"></nav>
+    </header>
+    <main class="page" id="page" tabindex="-1"></main>
+    <footer class="pager">
+      <button type="button" class="btn" id="prev">← Zurück</button>
+      <span class="saved muted" id="saved" aria-live="polite"></span>
+      <button type="button" class="btn btn-primary" id="next">Weiter →</button>
+    </footer>
+  </section>
+
+  <!-- 4 Abgegeben -->
+  <section class="screen" id="s-done">
+    <div class="narrow">
+      <div class="hero">
+        <div class="hero-badge hero-ok">✓</div>
+        <h1>Abgegeben!</h1>
+        <p class="lead" id="done-lead"></p>
+      </div>
+      <div class="card">
+        <h2>Jetzt noch: Datei in LearningView abgeben</h2>
+        <ol class="howto">
+          <li>Die Datei <strong id="done-file"></strong> ist im Ordner <strong>Downloads</strong>.</li>
+          <li>Öffne <strong>LearningView</strong> und die Aufgabe <strong id="done-task"></strong>.</li>
+          <li>Lade die Datei dort hoch.</li>
+        </ol>
+        <button type="button" class="btn btn-block" id="redownload">Datei nochmals herunterladen</button>
+      </div>
+      <p class="foot"><button type="button" class="linkbtn" id="reset-attempt">Für Lehrpersonen: Gerät zurücksetzen</button></p>
+    </div>
+  </section>
+
+  <!-- 5 LP-Anmeldung -->
+  <section class="screen" id="s-lp-login">
+    <div class="narrow">
+      <h1 class="h-center">Lehrperson</h1>
+      <form class="card" id="f-lp" autocomplete="off">
+        <label for="lpcode" class="label">LP-Code</label>
+        <input type="password" id="lpcode" class="input" spellcheck="false">
+        <p class="msg" id="lp-msg" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block">Öffnen</button>
+      </form>
+      <p class="foot"><button type="button" class="linkbtn" id="lp-back">← zurück</button></p>
+    </div>
+  </section>
+
+  <!-- 6 LP-Ansicht -->
+  <section class="screen" id="s-lp">
+    <header class="bar">
+      <div class="bar-title"><strong>Auswertung</strong> <span class="muted">LK Schweizer Geschichte</span></div>
+      <div class="bar-actions">
+        <button type="button" class="btn btn-small" id="lp-home">Übersicht</button>
+        <button type="button" class="btn btn-small" id="lp-csv">CSV</button>
+        <button type="button" class="btn btn-small" id="lp-backup">Sicherung</button>
+        <label class="btn btn-small">Sicherung laden<input type="file" id="lp-restore" accept=".json,.txt" hidden></label>
+      </div>
+    </header>
+    <main class="lp" id="lp"></main>
+  </section>
+
+  <!-- Bild gross -->
+  <div class="lightbox" id="lightbox" hidden>
+    <img id="lightbox-img" alt="">
+    <button type="button" class="btn lightbox-close" id="lightbox-close">Schliessen ✕</button>
+  </div>
+
+  <!-- Bestätigung (statt Browser-Dialog) -->
+  <div class="modal-back" id="modal" hidden>
+    <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="modal-no">Abbrechen</button>
+        <button type="button" class="btn btn-primary" id="modal-yes">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
